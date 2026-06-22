@@ -1,0 +1,220 @@
+:root{
+--bg-pastel:#f7ebe1;
+--rosa:#e5989b;
+--rosa-oscuro:#b5828f;
+--texto:#6d5952;
+--blanco:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:var(--bg-pastel);
+font-family:'Quicksand',sans-serif;
+overflow-x:hidden;
+}
+
+.tarjeta-contenedor{
+width:100%;
+max-width:450px;
+background:var(--blanco);
+padding:25px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+position:relative;
+z-index:10;
+}
+
+.titulo-principal{
+font-family:'Sacramento',cursive;
+font-size:3rem;
+color:var(--rosa);
+}
+
+.corazon{
+color:#ff7b9c;
+}
+
+.subtitulo{
+color:var(--texto);
+margin-top:5px;
+}
+
+.bloque-contador{
+margin-top:20px;
+padding:15px;
+border:2px dashed var(--rosa);
+border-radius:15px;
+}
+
+.titulo-seccion{
+margin-bottom:15px;
+color:var(--rosa-oscuro);
+}
+
+#reloj{
+display:flex;
+justify-content:space-around;
+}
+
+.unidad span{
+font-size:1.8rem;
+font-weight:bold;
+color:var(--rosa);
+}
+
+.unidad p{
+font-size:.8rem;
+}
+
+.bloque-calendario{
+margin-top:25px;
+}
+
+.cuadricula-regalos{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:15px;
+}
+
+.caja-regalo{
+background:#fff0f3;
+border:1px solid #ffc2d1;
+border-radius:12px;
+aspect-ratio:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+.caja-regalo:hover{
+transform:scale(1.05);
+background:#ffc2d1;
+}
+
+.burbujas-fondo{
+position:fixed;
+inset:0;
+pointer-events:none;
+}
+
+.burbuja{
+position:absolute;
+border-radius:50%;
+background:rgba(226, 8, 215, 0.623);
+animation:flotar 10s linear infinite;
+}
+
+.burbuja:nth-child(1){
+width:40px;
+height:40px;
+left:10%;
+top:90%;
+}
+
+.burbuja:nth-child(2){
+width:60px;
+height:60px;
+left:80%;
+top:80%;
+}
+
+.burbuja:nth-child(3){
+width:30px;
+height:30px;
+left:60%;
+top:95%;
+}
+
+.burbuja:nth-child(4){
+width:50px;
+height:50px;
+left:30%;
+top:85%;
+}
+
+@keyframes flotar{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+/* Estilos corregidos para la Ventana Flotante (Modal) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(109, 89, 82, 0.6); /* Fondo oscuro exterior con opacidad */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.contenido-modal {
+    background-color: #ffffff !important; /* Fuerza a que el fondo de la nota sea blanco puro y no transparente */
+    width: 85%;
+    max-width: 380px;
+    padding: 25px;
+    border-radius: 20px;
+    border: 2px solid #ffccd5;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Sombra más marcada para dar volumen */
+    position: relative;
+    animation: aparecer 0.4s ease forwards;
+}
+
+/* Botón tierno para cerrar (X) */
+#boton-cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: var(--rosa-principal);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Clases útiles para ocultar/mostrar */
+.oculto {
+    display: none !important;
+}
+
+/* Estilo para los textos largos dentro del regalo */
+.carta-diaria {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+.decoracion-carta {
+    font-size: 2rem;
+    margin: 10px 0;
+    display: block;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes aparecer {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
